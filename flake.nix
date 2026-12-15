@@ -74,7 +74,6 @@
             devlib.devenvModules.git
             devlib.devenvModules.nix
             devlib.devenvModules.shell
-            devlib.devenvModules.shikanime-studio
             ./modules/devenv/default.nix
           ];
 
