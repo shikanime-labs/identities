@@ -1,5 +1,1 @@
-{
-  imports = [
-    ./identities.nix
-  ];
-}
+{ imports = [ ./identities.nix ]; }

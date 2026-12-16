@@ -49,9 +49,7 @@ in
             key = signingKey;
           };
           templates.git_push_bookmark = "\"${username}/push-\" ++ change_id.short()";
-          user = {
-            inherit email name;
-          };
+          user = { inherit email name; };
         } extraConfig
       );
     };
