@@ -1,7 +1,7 @@
 # Identity modules: usage, options, and file structure
 
 Carved from the root AGENTS.md per the org progressive-disclosure standard
-(https://github.com/shikanime-labs/.github — docs/progressive-disclosure.md).
+(<https://github.com/shikanime-labs/.github> — docs/progressive-disclosure.md).
 
 ## Usage
 
@@ -55,4 +55,3 @@ secrets/
 ├── gouv.enc.yaml       # Sops-encrypted PII for gouv
 └── automata.enc.yaml # Sops-encrypted PII for automata
 ```
-

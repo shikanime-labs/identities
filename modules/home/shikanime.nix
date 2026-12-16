@@ -11,9 +11,7 @@ let
   cfg = config.identities;
 in
 {
-  imports = [
-    ./identities.nix
-  ];
+  imports = [ ./identities.nix ];
 
   options.identities.shikanime = {
     enable = mkEnableOption "the shikanime identity";
@@ -159,9 +157,7 @@ in
 
     xdg.configFile."jj/conf.d/${toString cfg.shikanime.jj.priority}-shikanime.toml" =
       mkIf cfg.shikanime.jj.enable
-        {
-          source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.shikanime-jj-config.path;
-        };
+        { source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.shikanime-jj-config.path; };
 
     home.sessionVariables = mkIf cfg.shikanime.ghstack.enable {
       GHSTACKRC_PATH = config.lib.file.mkOutOfStoreSymlink config.sops.templates.ghstack-config.path;

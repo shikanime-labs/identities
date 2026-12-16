@@ -11,9 +11,7 @@ let
   cfg = config.identities;
 in
 {
-  imports = [
-    ./identities.nix
-  ];
+  imports = [ ./identities.nix ];
 
   options.identities.automata = {
     enable = mkEnableOption "the automata identity";
@@ -105,16 +103,12 @@ in
         {
           path = config.lib.file.mkOutOfStoreSymlink config.sops.templates."automata-git-config".path;
         }
-        // optionalAttrs (cfg.automata.git.condition != null) {
-          condition = cfg.automata.git.condition;
-        }
+        // optionalAttrs (cfg.automata.git.condition != null) { condition = cfg.automata.git.condition; }
       )
     ];
 
     xdg.configFile."jj/conf.d/${toString cfg.automata.jj.priority}-automata.toml" =
       mkIf cfg.automata.jj.enable
-        {
-          source = config.lib.file.mkOutOfStoreSymlink config.sops.templates."automata-jj-config".path;
-        };
+        { source = config.lib.file.mkOutOfStoreSymlink config.sops.templates."automata-jj-config".path; };
   };
 }

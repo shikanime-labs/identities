@@ -11,9 +11,7 @@ let
   cfg = config.identities;
 in
 {
-  imports = [
-    ./identities.nix
-  ];
+  imports = [ ./identities.nix ];
 
   options.identities.gouv = {
     enable = mkEnableOption "the gouv identity";
