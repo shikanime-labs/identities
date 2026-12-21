@@ -4,9 +4,6 @@ with lib;
 
 let
   cfg = config.identities;
-
-  automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
-  hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
 in
 {
   options.identities = {
@@ -25,6 +22,19 @@ in
         type = types.attrsOf types.raw;
         default = { };
         description = "Extra config merged into the SOPS config";
+      };
+    };
+
+    automata = {
+      enable = mkEnableOption "Automata";
+      ageKeys = mkOption {
+        type = types.listOf types.str;
+        description = "Age keys for the Automata host (system and hermes user)";
+        default = [
+          "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul"
+          "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8"
+        ];
+        readOnly = true;
       };
     };
 
@@ -64,7 +74,11 @@ in
       settings.creation_rules = mkAfter [
         {
           path_regex = "secrets/automata.enc.yaml";
-          age = cfg.ishtar.ageKeys ++ cfg.nixtar.ageKeys ++ cfg.telsha.ageKeys ++ automata ++ hermesUser;
+          age =
+            cfg.ishtar.ageKeys
+            ++ cfg.nixtar.ageKeys
+            ++ cfg.telsha.ageKeys
+            ++ optionals cfg.automata.enable cfg.automata.ageKeys;
         }
         (recursiveUpdate {
           path_regex = ".*";
