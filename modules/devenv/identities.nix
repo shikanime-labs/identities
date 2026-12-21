@@ -4,6 +4,9 @@ with lib;
 
 let
   cfg = config.identities;
+
+  automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
+  hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
 in
 {
   options.identities = {
@@ -59,6 +62,10 @@ in
   config = mkIf cfg.enable {
     sops = mkIf cfg.sops.enable {
       settings.creation_rules = mkAfter [
+        {
+          path_regex = "secrets/automata.enc.yaml";
+          age = cfg.ishtar.ageKeys ++ cfg.nixtar.ageKeys ++ cfg.telsha.ageKeys ++ automata ++ hermesUser;
+        }
         (recursiveUpdate {
           path_regex = ".*";
           age =
