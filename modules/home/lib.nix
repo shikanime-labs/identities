@@ -53,10 +53,10 @@ in
       );
     };
 
-  mkGhHostsTemplate =
+  mkGhConfigTemplate =
     { token, username }:
     {
-      file = yaml.generate "${username}-gh-hosts" {
+      file = yaml.generate "${username}-gh-config" {
         "github.com" = {
           git_protocol = "https";
           oauth_token = token;
