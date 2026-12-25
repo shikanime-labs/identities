@@ -16,6 +16,10 @@ in
   options.identities.automata = {
     enable = mkEnableOption "the automata identity";
 
+    gh.enable = mkEnableOption "gh login for automata" // {
+      default = config.identities.gh.enable;
+    };
+
     git = {
       enable = mkEnableOption "git identity includes for automata" // {
         default = config.identities.git.enable;
@@ -68,6 +72,9 @@ in
   config = mkIf (cfg.enable && cfg.automata.enable) {
     sops = {
       secrets = {
+        automata-github-token = mkIf cfg.automata.gh.enable {
+          sopsFile = ../../secrets/automata.enc.yaml;
+        };
         automata-username.sopsFile = ../../secrets/automata.enc.yaml;
         automata-email.sopsFile = ../../secrets/automata.enc.yaml;
         automata-name.sopsFile = ../../secrets/automata.enc.yaml;
@@ -76,6 +83,13 @@ in
       };
 
       templates = {
+        "automata-gh-hosts" = mkIf cfg.automata.gh.enable (
+          identities-lib.mkGhHostsTemplate {
+            token = config.sops.placeholder."automata-github-token";
+            username = config.sops.placeholder."automata-username";
+          }
+        );
+
         "automata-git-config" = mkIf cfg.automata.git.enable (
           identities-lib.mkGitConfigTemplate {
             name = config.sops.placeholder."automata-name";
@@ -106,6 +120,10 @@ in
         // optionalAttrs (cfg.automata.git.condition != null) { condition = cfg.automata.git.condition; }
       )
     ];
+
+    xdg.configFile."gh/hosts.yml" = mkIf cfg.automata.gh.enable {
+      source = config.lib.file.mkOutOfStoreSymlink config.sops.templates."automata-gh-hosts".path;
+    };
 
     xdg.configFile."jj/conf.d/${toString cfg.automata.jj.priority}-automata.toml" =
       mkIf cfg.automata.jj.enable

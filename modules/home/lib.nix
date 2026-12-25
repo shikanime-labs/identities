@@ -53,6 +53,19 @@ in
       );
     };
 
+  mkGhHostsTemplate =
+    { token, username }:
+    {
+      file = yaml.generate "${username}-gh-hosts" {
+        "github.com" = {
+          git_protocol = "https";
+          oauth_token = token;
+          user = username;
+          users.${username}.oauth_token = token;
+        };
+      };
+    };
+
   mkGlabConfigTemplate =
     {
       username,

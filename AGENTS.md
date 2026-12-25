@@ -22,9 +22,10 @@ They only emit config fragments. The consumer is responsible for enabling
   - Output: git includes (scoped via `git.condition`), `jj/conf.d/gouv.conf`
 - **automata** — YoRHa operator identity (`yorha-automata` GitHub login).
   - Sops secrets: `automata-name`, `automata-email`, `automata-gpg-key`,
-    `automata-ssh-signing-key`
+    `automata-ssh-signing-key`, `automata-github-token`
   - Sops file: `secrets/automata.enc.yaml`
-  - Output: git includes (scoped via `git.condition`), `jj/conf.d/automata.toml`
+  - Output: git includes (scoped via `git.condition`),
+    `jj/conf.d/automata.toml`, `gh/hosts.yml` (with `gh.enable`)
 
 ## Usage and module design
 
