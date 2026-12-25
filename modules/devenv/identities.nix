@@ -25,6 +25,19 @@ in
       };
     };
 
+    automata = {
+      enable = mkEnableOption "Automata";
+      ageKeys = mkOption {
+        type = types.listOf types.str;
+        description = "Age keys for the Automata host (system and hermes user)";
+        default = [
+          "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul"
+          "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8"
+        ];
+        readOnly = true;
+      };
+    };
+
     ishtar = {
       enable = mkEnableOption "Ishtar";
       ageKeys = mkOption {
@@ -59,6 +72,14 @@ in
   config = mkIf cfg.enable {
     sops = mkIf cfg.sops.enable {
       settings.creation_rules = mkAfter [
+        {
+          path_regex = "secrets/automata.enc.yaml";
+          age =
+            cfg.ishtar.ageKeys
+            ++ cfg.nixtar.ageKeys
+            ++ cfg.telsha.ageKeys
+            ++ optionals cfg.automata.enable cfg.automata.ageKeys;
+        }
         (recursiveUpdate {
           path_regex = ".*";
           age =

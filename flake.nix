@@ -79,6 +79,7 @@
 
           identities = {
             enable = true;
+            automata.enable = true;
             ishtar.enable = true;
             nixtar.enable = true;
             telsha.enable = true;
