@@ -66,19 +66,16 @@ Import the shared module once, then enable the identities you want:
 The design is intentionally small:
 
 - `identities.enable` turns on the identity system
-- `identities.git.enable`, `identities.jj.enable`, and
-- `identities.ghstack.enable` and `identities.glab.enable` control the global
-  defaults for `shikanime` ghstack and glab config
+- `identities.git.enable`, `identities.jj.enable` and `identities.glab.enable`
+  control the global defaults
 - `identities.<name>.enable` turns a specific identity on or off
 - `identities.<name>.git.enable` and `.jj.enable` control that identity's tool
   output
-- `identities.shikanime.ghstack.enable` and `.glab.enable` control whether those
-  config fragments are emitted for `shikanime`
+- `identities.shikanime.glab.enable` controls whether the glab config is emitted
+  for `shikanime`
 - `identities.<name>.git.extraConfig` merges into the generated Git include
 - `identities.<name>.git.condition` sets the Git include condition
 - `identities.<name>.jj.extraConfig` merges into the generated JJ config
-- `identities.shikanime.ghstack.extraConfig` merges into the generated
-  `ghstackrc`
 - `identities.shikanime.glab.extraConfig` merges into the generated glab config
 
 SSH signing is fixed in the modules. `extraConfig` is only for the remaining
