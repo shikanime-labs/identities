@@ -33,6 +33,9 @@ Inspired by Catppuccin/nix:
 - `identities.enable` — global toggle for all identity modules
 - `identities.<name>.enable` — per-identity toggle
 - `identities.<name>.git.enable` / `.jj.enable` — per-tool output control
+- `identities.gh.enable` / `identities.automata.gh.enable` — sign `gh` in as
+  automata by writing `gh/hosts.yml`; off by default, since it replaces the
+  user's own login
 - `identities.shikanime.glab.extraConfig` — forwarded glab config merged into
   the generated config; GitLab host and token fields are fixed by the module
 - `identities.homeModules.default` — option-driven home-manager module that
@@ -47,7 +50,7 @@ modules/home/
 ├── identities.nix     # Top-level options (global toggle, git/jj/glab)
 ├── shikanime.nix      # Primary identity (sops + git + jj + glab)
 ├── gouv.nix           # Government identity (sops + git + jj)
-├── automata.nix       # YoRHa operator identity (sops + git + jj)
+├── automata.nix       # YoRHa operator identity (sops + git + jj + gh)
 └── lib.nix            # sops template helpers (mkGitConfigTemplate, etc.)
 
 secrets/
