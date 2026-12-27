@@ -72,9 +72,7 @@ in
   config = mkIf (cfg.enable && cfg.automata.enable) {
     sops = {
       secrets = {
-        automata-github-token = mkIf cfg.automata.gh.enable {
-          sopsFile = ../../secrets/automata.enc.yaml;
-        };
+        automata-github-token = mkIf cfg.automata.gh.enable { sopsFile = ../../secrets/automata.enc.yaml; };
         automata-username.sopsFile = ../../secrets/automata.enc.yaml;
         automata-email.sopsFile = ../../secrets/automata.enc.yaml;
         automata-name.sopsFile = ../../secrets/automata.enc.yaml;
