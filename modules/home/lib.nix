@@ -53,18 +53,16 @@ in
       );
     };
 
-  mkGhConfigTemplate =
-    { token, username }:
-    {
-      file = yaml.generate "${username}-gh-config" {
-        "github.com" = {
-          git_protocol = "https";
-          oauth_token = token;
-          user = username;
-          users.${username}.oauth_token = token;
-        };
+  mkGhConfigTemplate = { token, username }: {
+    file = yaml.generate "${username}-gh-config" {
+      "github.com" = {
+        git_protocol = "https";
+        oauth_token = token;
+        user = username;
+        users.${username}.oauth_token = token;
       };
     };
+  };
 
   mkGlabConfigTemplate =
     {
