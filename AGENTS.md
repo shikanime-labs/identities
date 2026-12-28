@@ -10,7 +10,7 @@ They only emit config fragments. The consumer is responsible for enabling
 
 ## Identities
 
-- **shikanime** — Primary identity for Shikanime Studio work.
+- **shikanime** — Primary identity for Shikanime Labs work.
   - Sops secrets: `shikanime-name`, `shikanime-email`, `shikanime-gpg-key`,
     `shikanime-ssh-signing-key`, `shikanime-gitlab-token`
   - Sops file: `secrets/shikanime.enc.yaml`
